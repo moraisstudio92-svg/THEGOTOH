@@ -134,7 +134,7 @@ function drawSlash(c,f,a,col){const b=f.b,p=1-f.l/f.m;c.save();c.translate(f.x,f
 const FXG={luz:['#ffe27a',70],o:['#fff0b0',34],m:['#7fc0ff',62],mz:['#ffb02e',46],z:['#ffe27a',64],r:['#ffd86a',60],t:['#ff8a3c',58],e:['#c07bff',18],x:['#ffffff',40],mao:['#8dff5a',44],w:['#fff3c4',16]};
 function fxGlow(c,f,a){if(!QL)return;const q=FXG[f.k];if(q)glowAt(c,f.k=='mz'&&!f.src.dead?tip(f.src).x:f.x,f.k=='mz'&&!f.src.dead?tip(f.src).y:f.k=='z'||f.k=='mao'?-26:f.y??-46,q[1],f.col&&f.col.length==7?f.col:q[0],a*.6);
  if(f.k=='h'){const col=f.col||'#4dff74';glowAt(c,f.x,f.y,30*f.w**.6,col,a*.8);glowAt(c,f.X,f.Y,40*f.w**.6,col,a*.8)}if(f.k=='l'){glowAt(c,f.x,f.y,30,f.col||'#7fb4ff',a);glowAt(c,f.X,f.Y,44,f.col||'#7fb4ff',a)}
- if(f.k=='j'){const col={fogo:'#ff8a3c',gelo:'#a8e8ff',arc:'#8a9aff',alma:'#8dff5a',bala:'#ffd86a',veneno:'#8fe04a'}[f.kd];if(col)glowAt(c,f.x,f.y,f.kd=='bala'?17:f.kd=='fogo'?56:36,col,.7)}if(f.k=='en'){const col={fogo:'#ff8a3c',missil:'#ffb02e',lasca:'#a8e8ff',dado:'#5af0e0'}[f.ob];if(col)glowAt(c,f.x,f.y,30*(f.z||1),col,.65)}}
+ if(f.k=='j'){const col={fogo:'#ff8a3c',gelo:'#a8e8ff',arc:'#8a9aff',alma:'#39ff14',bala:'#ffd86a',veneno:'#8fe04a'}[f.kd];if(col)glowAt(c,f.x,f.y,f.kd=='bala'?17:f.kd=='fogo'?56:36,col,.7)}if(f.k=='en'){const col={fogo:'#ff8a3c',missil:'#ffb02e',lasca:'#a8e8ff',dado:'#5af0e0'}[f.ob];if(col)glowAt(c,f.x,f.y,30*(f.z||1),col,.65)}}
 
 function backLight(c,x,y,rx,ry){if(QL<2)return;const o=c.globalCompositeOperation,g=c.globalAlpha;c.globalCompositeOperation='lighter';c.globalAlpha=.34;c.drawImage(glowTex(LIT[BG.i||0].l),x-rx,y-ry,rx*2,ry*2);c.globalCompositeOperation=o;c.globalAlpha=g}
 
