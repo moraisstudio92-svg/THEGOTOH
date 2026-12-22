@@ -50,7 +50,7 @@ const FXD={ // [intervalo mínimo entre dois iguais, som]
  buy:[.05,()=>{noi('bandpass',1500,900,3,.025,.3);pluck(mid(81),.18,{rev:.15,bright:.6})}],
  forge:[.08,()=>{metal(815,[1,1.93,3.52,5.3,6.9],1,.15,{rev:.4});noi('highpass',2700,5200,.8,.035,.5);ton('sine',200,85,.08,.4)}],
  dark:[1,()=>{ton('sawtooth',55,41,1.5,.12,{a:.16,vib:[6,3],rev:.4});ton('sawtooth',77.8,58,1.4,.09,{a:.2,rev:.4});noi('lowpass',420,110,2,1.3,.44,{a:.18,rev:.4});ton('sine',46,31,1.2,.42,{a:.08})}],
- pet:[.15,(k)=>{if(k=='cachorro')for(const w of[0,.15]){ton('sawtooth',470,215,.085,.17,{w,fm:[118,120]});noi('bandpass',1050,620,2.4,.08,.42,{w})}
+ pet:[.15,(k)=>{if(k=='drone'){ton('sawtooth',150,235,.32,.05,{vib:[38,16]});ton('square',1180,1180,.05,.035,{w:.02});ton('square',1180,1180,.05,.035,{w:.13});return}if(k=='cachorro')for(const w of[0,.15]){ton('sawtooth',470,215,.085,.17,{w,fm:[118,120]});noi('bandpass',1050,620,2.4,.08,.42,{w})}
   else if(k=='gato'){ton('sawtooth',560,470,.34,.05,{a:.07,vib:[7,16]});ton('triangle',680,930,.17,.14,{a:.05});ton('triangle',930,540,.24,.12,{w:.17,a:.02})}
   else if(k=='gaviao'){ton('sawtooth',2350,1500,.36,.062,{a:.02,vib:[36,130],rev:.4});ton('sine',2900,1850,.34,.06,{a:.02,vib:[36,110],rev:.4})}
   else if(k=='morcego')for(let i=0;i<4;i++)ton('sine',vary(4300,5400),3300,.035,.09,{w:i*.05})
