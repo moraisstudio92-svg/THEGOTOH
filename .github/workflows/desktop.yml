@@ -8,8 +8,9 @@ permissions:
 jobs:
   montar:
     strategy:
+      fail-fast: false
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [macos-15-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     defaults: { run: { working-directory: desktop, shell: bash } }
     steps:
@@ -20,19 +21,9 @@ jobs:
       - run: npx electron-builder --publish never
       - if: runner.os == 'macOS'
         run: codesign --verify --deep --strict "dist/mac/The Gotoh.app" && codesign --verify --deep --strict "dist/mac-arm64/The Gotoh.app"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.os }}
-          path: |
-            desktop/dist/*.dmg
-            desktop/dist/*.exe
-  lancar:
-    needs: montar
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { path: out, merge-multiple: true }
-      - uses: actions/checkout@v4
-        with: { path: src }
-      - run: gh release create "desktop-$(jq -r .version src/desktop/package.json)" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "THE GOTOH para Mac e Windows" --notes "Barra de luta automática para o computador."
+      # cada sistema entra na página de download assim que fica pronto
+      - run: |
+          T="desktop-$(node -p "require('./package.json').version")"
+          gh release create "$T" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "THE GOTOH para Mac e Windows" --notes "Barra de luta automática para o computador." || true
+          for f in dist/*.dmg dist/*.exe; do if [ -f "$f" ]; then gh release upload "$T" "$f" --clobber --repo "$GITHUB_REPOSITORY"; fi; done
         env: { GH_TOKEN: '${{ github.token }}' }
