@@ -1,0 +1,35 @@
+name: Programa de Mac e Windows
+on:
+  push:
+    tags: ['desktop-*']
+permissions:
+  contents: write
+jobs:
+  montar:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults: { run: { working-directory: desktop, shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-audit --no-fund
+      - run: npx electron-builder --publish never
+      - if: runner.os == 'macOS'
+        run: codesign --verify --deep --strict "dist/mac/The Gotoh.app" && codesign --verify --deep --strict "dist/mac-arm64/The Gotoh.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            desktop/dist/*.dmg
+            desktop/dist/*.exe
+  lancar:
+    needs: montar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --title "THE GOTOH para Mac e Windows" --notes "Barra de luta automática para o computador."
+        env: { GH_TOKEN: '${{ github.token }}' }

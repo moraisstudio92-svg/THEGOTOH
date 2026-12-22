@@ -1,0 +1,20 @@
+{
+  "name": "thegotoh",
+  "productName": "The Gotoh",
+  "version": "1.0.0",
+  "description": "THE GOTOH: O rei das bolhas, na barra da sua tela",
+  "author": "Morais Studio",
+  "private": true,
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --publish never" },
+  "devDependencies": { "electron": "45.8.2", "electron-builder": "^26.0.0" },
+  "build": {
+    "appId": "br.moraisstudio.thegotoh",
+    "files": ["main.js", "preload.js", "offline.html", "icon.png"],
+    "artifactName": "TheGotoh-${os}-${arch}.${ext}",
+    "mac": { "category": "public.app-category.games", "target": [{ "target": "dmg", "arch": ["x64", "arm64"] }], "icon": "icon.png", "identity": "-", "hardenedRuntime": false },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "TheGotoh-Windows.${ext}", "shortcutName": "The Gotoh" },
+    "dmg": { "artifactName": "TheGotoh-Mac-${arch}.${ext}" }
+  }
+}
