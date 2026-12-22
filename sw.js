@@ -1,0 +1,3 @@
+const C='reigoto';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!='GET'||u.pathname.endsWith('version.json'))return;const own=u.origin==location.origin,k=own?u.origin+u.pathname:r;
+e.respondWith((own?fetch(r.mode=='navigate'?r:new Request(r,{cache:'no-cache'})):fetch(r)).then(x=>{if(x.ok||x.type=='opaque'){const y=x.clone();e.waitUntil(caches.open(C).then(c=>c.put(k,y)))}return x}).catch(()=>caches.match(k).then(x=>x||Response.error())))});
