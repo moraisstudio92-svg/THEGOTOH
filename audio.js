@@ -1,18 +1,21 @@
 // Som do jogo: tudo é sintetizado na hora, sem arquivos. Efeitos (SFX) e música medieval (MUS)
 let CUR={},CH={};
 let AC=null,BUS={},NOISE=null,PLK={};const LAST={};let S_ON=()=>true,M_ON=()=>true;
+// volumes de 0 a 1: geral, efeitos e música. A curva deixa o controle natural para o ouvido
+let VOLS=()=>[1,1,1];const vc=v=>Math.pow(Math.max(0,Math.min(1,v)),1.8);
+function volSet(){if(!AC||!BUS.out)return;const[g,f,m]=VOLS().map(vc),t=AC.currentTime,q=(n,v)=>n&&n.gain.setTargetAtTime(v,t,.03);q(BUS.out,.9*g);q(BUS.sfx,.85*f);q(BUS.frev,f);q(BUS.mus,.4*m);q(BUS.mr,.9*m)}
 function audioSetup(ctx){AC=ctx;PLK={};CH={};CUR={};const lim=ctx.createDynamicsCompressor();lim.threshold.value=-10;lim.knee.value=8;lim.ratio.value=8;lim.attack.value=.002;lim.release.value=.14;const out=ctx.createGain();out.gain.value=.9;lim.connect(out).connect(ctx.destination);
  const g=(v,to)=>{const n=ctx.createGain();n.gain.value=v;n.connect(to);return n};BUS={sfx:g(.85,lim),mus:g(.4,lim)};
  // sala: eco curto de pedra
  const L=ctx.sampleRate*1.5|0,ir=ctx.createBuffer(2,L,ctx.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<L;i++){const e=Math.pow(1-i/L,3.2);lp+=((Math.random()*2-1)-lp)*(.55-.4*i/L);d[i]=lp*e}}
- const cv=ctx.createConvolver();cv.buffer=ir;cv.connect(g(.55,lim));BUS.rev=g(1,cv);
+ const cv=ctx.createConvolver();cv.buffer=ir;cv.connect(g(.55,lim));BUS.rev=g(1,cv);BUS.frev=g(1,BUS.rev);BUS.out=out;{const[a,b,c]=VOLS().map(vc);out.gain.value=.9*a;BUS.sfx.gain.value=.85*b;BUS.frev.gain.value=b;BUS.mus.gain.value=.4*c}
  const N=ctx.sampleRate*2|0;NOISE=ctx.createBuffer(1,N,ctx.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<N;i++)d[i]=Math.random()*2-1}
 const soundUp=()=>{try{if(!AC)audioSetup(new(window.AudioContext||webkitAudioContext)());if(AC.state!='running')AC.resume();MUS.start()}catch(_){}};
 for(const e of['pointerdown','touchend','keydown'])addEventListener(e,soundUp);
 document.addEventListener('visibilitychange',()=>{if(AC)document.hidden?AC.suspend():AC.resume()});
 const vary=(a,b)=>a+Math.random()*(b-a);
 // envelope: sobe em a, cai até o fim em d
-function env(v,t,a,d,to,rev){const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(v*.004,t+a+d);g.gain.linearRampToValueAtTime(0,t+a+d+.03);g.connect(to||CUR.sfx||BUS.sfx);if(rev){const r=AC.createGain();r.gain.value=rev;g.connect(r).connect(CUR.rev||BUS.rev)}return g}
+function env(v,t,a,d,to,rev){const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(v*.004,t+a+d);g.gain.linearRampToValueAtTime(0,t+a+d+.03);g.connect(to||CUR.sfx||BUS.sfx);if(rev){const r=AC.createGain();r.gain.value=rev;g.connect(r).connect(CUR.rev||BUS.frev)}return g}
 function ton(ty,f,f2,d,v,{w=0,a=.003,rev=0,to,vib,fm}={}){const t=AC.currentTime+w,o=AC.createOscillator();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2!=f)o.frequency.exponentialRampToValueAtTime(Math.max(18,f2),t+a+d);if(vib||fm){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=vib?vib[0]:fm[0];lg.gain.setValueAtTime(vib?vib[1]:fm[1],t);if(fm)lg.gain.exponentialRampToValueAtTime(1,t+d);l.connect(lg).connect(o.frequency);l.start(t);l.stop(t+a+d+.05)}o.connect(env(v,t,a,d,to,rev));o.start(t);o.stop(t+a+d+.05)}
 function noi(ty,f,f2,q,d,v,{w=0,a=.002,rev=0,to,mid}={}){const t=AC.currentTime+w,s=AC.createBufferSource(),b=AC.createBiquadFilter();s.buffer=NOISE;b.type=ty;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(mid){b.frequency.exponentialRampToValueAtTime(mid,t+(a+d)*.4)}b.frequency.exponentialRampToValueAtTime(Math.max(30,f2),t+a+d);s.connect(b).connect(env(v,t,a,d,to,rev));s.start(t,Math.random()*1.5);s.stop(t+a+d+.05)}
 const metal=(f,ps,d,v,o={})=>ps.forEach((p,i)=>ton('sine',f*p*vary(.995,1.005),f*p,d*(1-i*.13),v/(1+i*.6),{...o,a:.001}));
@@ -68,7 +71,7 @@ const FXD={ // [intervalo mínimo entre dois iguais, som]
   else{noi('highpass',4600,6400,.8,.34,.25,{a:.05});noi('bandpass',6200,7400,2,.3,.16,{a:.04})}}]};
 // Volume de cada efeito, calibrado pela medição do pico
 const VOL=/*VOL*/{"fog": 1.4, "hit": 3.29, "crit": 3.08, "hurt": 3.23, "thr": 1.79, "bow": 2.59, "tiro": 1.69, "tpist": 1.75, "tdoze": 1.5, "tfuz": 1.75, "tak": 1.6, "tgira": 1.6, "giro0": 1.6, "rec": 1.49, "boom": 2.09, "coin": 1.58, "die": 1.58, "dodge": 1.55, "block": 2.71, "gal": 1.09, "orb": 3.11, "alma": 2.91, "fib": 3.37, "zap": 1.65, "ice": 2.2, "luz": 0.94, "pw": 0.97, "lvl": 0.93, "win": 0.98, "lose": 0.75, "buy": 2.96, "forge": 1.57, "dark": 0.83, "slash_samurai": 1.36, "slash_ninja": 1.32, "slash_cavaleiro": 1.6, "pet_cachorro": 1.36, "pet_gato": 1.77, "pet_gaviao": 3.49, "pet_morcego": 1.27, "pet_tartaruga": 3.62, "pet_coelho": 2.08, "pet_cobra": 0.49}/*FIM*/;
-function fxPlay(k,x){const id=x&&VOL[k+'_'+x]?k+'_'+x:k;if(!CH[id]){const a=AC.createGain(),b=AC.createGain();a.gain.value=b.gain.value=VOL[id]||1;a.connect(BUS.sfx);b.connect(BUS.rev);CH[id]={sfx:a,rev:b}}CUR=CH[id];try{FXD[k][1](x)}finally{CUR={}}}
+function fxPlay(k,x){const id=x&&VOL[k+'_'+x]?k+'_'+x:k;if(!CH[id]){const a=AC.createGain(),b=AC.createGain();a.gain.value=b.gain.value=VOL[id]||1;a.connect(BUS.sfx);b.connect(BUS.frev);CH[id]={sfx:a,rev:b}}CUR=CH[id];try{FXD[k][1](x)}finally{CUR={}}}
 const SFX={};for(const k in FXD)SFX[k]=x=>{if(!AC||!S_ON()||AC.state!='running'&&!AC.startRendering)return;const t=performance.now()/1000;if(!AC.startRendering&&t-(LAST[k]||-9)<FXD[k][0])return;LAST[k]=t;try{fxPlay(k,x)}catch(_){}};
 // ---------- Música: dança lenta em ré dórico, compasso 6/8 ----------
 const MUS={on:0,step:0,next:0,war:0,
@@ -76,7 +79,7 @@ const MUS={on:0,step:0,next:0,war:0,
  A:{c:['Dm','C','Dm','Am','F','C','Am','Dm'],m:[74,0,76,77,0,76,72,0,74,76,0,0,77,0,79,81,0,79,76,0,0,72,76,-1,77,0,76,74,0,72,76,0,74,72,0,69,74,0,72,69,0,72,74,0,0,0,-1,-1]},
  B:{c:['F','C','G','Am','F','C','Am','Dm'],m:[81,0,79,77,0,81,79,0,77,76,0,0,79,0,83,81,0,79,81,0,0,0,76,-1,84,0,83,81,0,79,79,0,76,72,0,74,76,0,74,72,0,71,74,0,0,0,-1,-1]},
  form:[['A',0],['A',1],['B',1],['A',2],['B',3],['A',1],['A',0],['B',2]], // 0 só alaúde, 1 flauta, 2 harpa, 3 flauta com harpa
- start(){if(this.on||!AC)return;this.on=1;this.bus=AC.createGain();this.bus.gain.value=0;this.bus.connect(BUS.mus);const r=AC.createGain();r.gain.value=.9;r.connect(BUS.rev);BUS.mrev=AC.createGain();BUS.mrev.gain.value=0;BUS.mrev.connect(r);this.next=AC.currentTime+.15;setInterval(()=>this.tick(),90)},
+ start(){if(this.on||!AC)return;this.on=1;this.bus=AC.createGain();this.bus.gain.value=0;this.bus.connect(BUS.mus);const r=AC.createGain();r.gain.value=.9*vc(VOLS()[2]);r.connect(BUS.rev);BUS.mr=r;BUS.mrev=AC.createGain();BUS.mrev.gain.value=0;BUS.mrev.connect(r);this.next=AC.currentTime+.15;setInterval(()=>this.tick(),90)},
  tick(){if(!AC||AC.state!='running')return;const v=M_ON()?1:0,t=AC.currentTime;this.bus.gain.setTargetAtTime(v,t,.5);BUS.mrev.gain.setTargetAtTime(v*.5,t,.5);if(this.next<t)this.next=t+.06;while(this.next<t+.35){if(v)this.play(this.step,this.next-t);this.step=(this.step+1)%(this.form.length*48);this.next+=.262}},
  play(s,w){const[sec,mode]=this.form[Math.floor(s/48)],P=this[sec],i=s%48,b=Math.floor(i/6),e=i%6,C=this.ch[P.c[b]],to=this.bus,h=vary(0,.012),L=(n,v,p)=>pluck(mid(n),v*vary(.88,1.08),{w:w+h,to,rev:.3,bright:.34,pan:p});
   const pat=[0,2,3,1,3,4];L(C[pat[e]],e==0?.3:e==3?.23:.16,-.25);if(e==0)L(C[0]-(C[0]>49?12:0),.17,-.1);
