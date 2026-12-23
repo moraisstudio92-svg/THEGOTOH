@@ -63,3 +63,72 @@ lyberty:{fam:'virus',t:'A cidade ficou sem conexão, e algo está vivo dentro da
  ['O túnel de luz','Bia da Central','Eu errei, Lyberty. Fui eu que abri a porta para o vírus.','Você? Há quanto tempo você sabe?','A Bia está chorando. A cidade procura um culpado.','Consertar junto com ela','Entregar a Bia'],
  ['Cópia não autorizada','Voz na rede','Baixei você inteiro. Agora existem dois.','Você fez uma cópia. O original é mais rápido.','Dá para reativar a rede livre ou deixar toda ela passando por você.','Rede livre para todos','Tudo passa por mim']],
  g:'A cidade voltou a conversar. Ninguém percebe você passar, só o vento.',e:'Toda conexão passa por você. Você sabe de tudo, e a cidade fala baixo.'}};
+// ---------- Atos 6 a 50: oito reinos em ordem diferente para cada classe e, no fim, o Palácio das Bolhas ----------
+// Cada ato: [título, quem fala, fala, resposta, dilema, atitude de luz, atitude de sombra]
+const REINOS={
+samurai:{n:'Montanha dos Onis',fam:'oni',ch:'Oni-Mãe de Brasa',a:[
+ ['A trilha das cerejeiras','Monge Haru','Aqui as pétalas caem o ano inteiro. Os onis caem sobre quem para para olhar.','Então eu olho andando.','Uma criança oni está presa debaixo de um tronco.','Levantar o tronco','Seguir sem olhar para trás'],
+ ['O mercado queimado','Monge Haru','Eles cobram imposto em arroz e em gente.','Hoje eu trago o troco.','Você acha o cofre dos impostos, cheio e sem guarda.','Devolver tudo à vila','Ficar com o cofre'],
+ ['A escada de mil degraus','Monge Haru','O templo fica no topo. Eles também sabem disso.','Mil degraus são só um passo, mil vezes.','Um monge cansado pede que você carregue os livros dele.','Carregar os livros','Dizer que não tem tempo'],
+ ['O tambor da guerra','Monge Haru','Quando o tambor toca, a montanha inteira desce.','Então vou chegar antes da segunda batida.','O tocador do tambor é um prisioneiro acorrentado.','Quebrar as correntes','Derrubar o tambor com ele junto'],
+ ['A mãe de todos os onis','Oni-Mãe de Brasa','Você feriu meus filhos. Agora vai ouvir o choro deles.','E você vai ouvir o silêncio da minha vila.','Vencida, ela oferece a máscara de fogo em troca da vida.','Poupar e recusar a máscara','Tomar a máscara à força']]},
+ninja:{n:'Cidade dos Bonecos',fam:'boneco',ch:'Titereiro de Mil Fios',a:[
+ ['Portões de bambu','Corvo','Todo mundo aqui sorri. Ninguém pisca.','Então eu pisco por eles.','Um boneco velho oferece chá e pede companhia.','Sentar e beber o chá','Revistar a casa dele'],
+ ['A fábrica de rostos','Corvo','Eles pintam rostos de gente que sumiu.','Quero ver a lista de encomendas.','O próximo rosto da fila é o seu, já pago.','Queimar os moldes','Vender o molde de um inimigo'],
+ ['Teatro sem plateia','Corvo','A peça começa quando você entra. E você é o vilão.','Então vou estragar o final.','O público de bonecos pede bis, preso às cadeiras.','Soltar a plateia','Cobrar ingresso'],
+ ['A oficina à meia-noite','Corvo','Aqui eles consertam os que aprenderam a sentir.','Consertar é o nome que dão a isso?','Um boneco que aprendeu a chorar implora para continuar assim.','Escondê-lo dos outros','Entregá-lo e passar'],
+ ['O dono dos fios','Titereiro de Mil Fios','Todo herói tem um fio nas costas. Quer que eu mostre o seu?','Pode puxar. Eu corto do outro lado.','O carretel mestre controla a cidade inteira.','Partir o carretel','Guardar o carretel']]},
+cavaleiro:{n:'Vale dos Dragões',fam:'dragonete',ch:'Dragão-Rei Cinzento',a:[
+ ['O vale das asas','Escudeiro Tomé','Os dragões daqui não fogem. São os mapas que fogem deles.','Vou desenhar um novo no caminho.','Uma dragonete machucada bloqueia a ponte.','Cuidar da asa dela','Empurrar para fora da ponte'],
+ ['Cinzas no moinho','Escudeiro Tomé','O moleiro jura que o fogo veio do castelo, não do céu.','Fogo tem dono. Vamos perguntar.','O moleiro mentiu para receber a indenização.','Ajudar mesmo assim','Exigir metade do dinheiro'],
+ ['A cova dos ovos','Escudeiro Tomé','São duzentos ovos, e todos começaram a rachar.','Fale baixo. Bebê acordado é pior que dragão.','Caçadores pagam uma fortuna por um único ovo.','Expulsar os caçadores','Vender um ovo'],
+ ['A torre sem escada','Escudeiro Tomé','Quem sobe não desce. Quem desce não fala.','Então a gente entra pela porta da frente.','No topo há um cavaleiro preso, seu antigo rival.','Libertar o rival','Deixá-lo pensar mais um pouco'],
+ ['O trono de escamas','Dragão-Rei Cinzento','Eu governava antes da sua primeira fogueira.','E vai se aposentar depois da minha última.','Ele oferece uma escama que deixa qualquer um rico.','Recusar e fazer as pazes','Arrancar todas as escamas']]},
+arqueiro:{n:'Mata das Feras',fam:'fera',ch:'Fera da Raiz Negra',a:[
+ ['Olhos entre as folhas','Avó Iara','A mata conta quantos entram. Nunca conta quantos saem.','Que ela comece a contar direito.','Um filhote perdido segue você há horas.','Levar até a matilha','Espantar com um grito'],
+ ['O rio que sobe','Avó Iara','O rio corre ao contrário desde que as feras beberam dele.','Então a fonte do problema é a foz.','A água limpa só dá para uma aldeia.','Dividir entre as duas','Vender para quem pagar mais'],
+ ['A clareira dos ossos','Avó Iara','Aqui as feras choram os mortos. Entre em silêncio.','Até a minha sombra vai na ponta dos pés.','Há presas de marfim por todo o chão.','Deixar tudo como está','Encher a mochila'],
+ ['A noite dos uivos','Avó Iara','Quando a lua some, a mata inteira caça junta.','Então hoje a lua sou eu.','Um caçador ferido, que envenenou a mata, pede ajuda.','Tratar o ferimento','Deixar a mata decidir'],
+ ['A raiz que pensa','Fera da Raiz Negra','Cada árvore que cortaram ainda grita dentro de mim.','Eu vim para o grito acabar.','A semente dela pode curar a mata ou obedecer a você.','Plantar a semente','Guardar a semente']]},
+mago:{n:'Terras de Cristal',fam:'golem',ch:'Colosso de Quartzo',a:[
+ ['O chão que canta','Diretora Alba','Cada passo aqui é uma nota. Os golens odeiam desafinados.','Então vou correr em dó maior.','Um golem pequeno guarda a única passagem, dormindo.','Contornar sem acordar','Quebrar enquanto dorme'],
+ ['Biblioteca de gelo','Diretora Alba','Os livros derretem se alguém mente perto deles.','Serei breve e sincero.','Um livro revela o segredo mais triste de um amigo.','Fechar o livro','Ler até o fim'],
+ ['A ponte de vidro','Diretora Alba','Ela aguenta um herói ou um arrependimento. Os dois, não.','Deixo o arrependimento deste lado.','A ponte racha, e um viajante ainda está no meio.','Voltar para buscá-lo','Correr para o outro lado'],
+ ['O coração da mina','Diretora Alba','Mineraram tão fundo que acordaram a montanha.','Vou pedir desculpas com barulho.','Os mineiros esconderam a verdade para não perder o emprego.','Contar e ajudar todos','Cobrar pelo silêncio'],
+ ['O colosso acorda','Colosso de Quartzo','Pedra não esquece. Pedra espera.','E eu nunca fui bom em esperar.','No peito dele brilha um cristal que concede um desejo.','Desejar a paz do vale','Desejar poder']]},
+bruxo:{n:'Terra dos Ossos',fam:'osso',ch:'Barão Sem Túmulo',a:[
+ ['A estrada dos lampiões','Coveiro Nico','Se um lampião apagar, corra. Se todos apagarem, nem adianta.','Então eu acendo no caminho.','Um esqueleto procura o próprio nome nas lápides.','Ajudar a procurar','Inventar um nome qualquer'],
+ ['O baile dos ossos','Coveiro Nico','Eles dançam até alguém pisar no pé de alguém.','Eu danço mal. Isso vai ser rápido.','Uma dama de ossos pede só uma última dança.','Aceitar a dança','Roubar o colar dela'],
+ ['A vila que esqueceu','Coveiro Nico','Os vivos daqui esqueceram os seus mortos. Por isso eles voltaram.','Então vamos refrescar a memória.','Uma viúva pergunta se o marido sofreu.','Dizer a verdade com carinho','Cobrar pela resposta'],
+ ['O relógio parado','Coveiro Nico','Aqui é sempre meia-noite. Ótimo para o meu trabalho, péssimo para o seu.','Vou adiantar esse relógio.','O relojoeiro parou o tempo para não perder a filha.','Convencer e consolar','Quebrar o relógio à força'],
+ ['O barão levanta','Barão Sem Túmulo','Enterraram-me sem nome. Voltei para tomar o seu.','O meu está ocupado. Pegue uma senha.','Ele só queria uma lápide com o nome dele.','Escrever a lápide','Deixar o chão vazio']]},
+pastor:{n:'Campos das Bolhas',fam:'goto',ch:'Goto Colossal',a:[
+ ['O pasto pegajoso','Dona Jura','Cada bolha dessas engoliu alguma coisa. Ou alguém.','Então vamos abrir com cuidado.','Dentro de uma bolha há a carta de amor de um desconhecido.','Procurar o dono','Ler em voz alta e rir'],
+ ['A ponte escorregadia','Dona Jura','As gotas aprenderam a fazer fila. Isso me assusta mais que a fome delas.','Fila tem começo. Eu começo por ele.','Um vendedor vende água suja como remédio.','Avisar o povo','Pedir a sua parte'],
+ ['O celeiro inchado','Dona Jura','Elas comeram o trigo todo e agora o celeiro respira.','Hora de furar o balão.','Restou um saco de sementes. A vila quer comer agora.','Plantar e dividir a colheita','Vender as sementes'],
+ ['A chuva de gotas','Dona Jura','Hoje não chove água. Leve guarda-chuva e arma.','Levo os dois. Um em cada mão.','Uma família perdeu a casa e você tem uma tenda.','Dar a sua tenda','Alugar a tenda'],
+ ['A maior das bolhas','Goto Colossal','Bloop. Rei. Mandou. Engolir. Você.','Sou difícil de digerir.','Dentro dele há cem gotinhas que nunca fizeram mal a ninguém.','Soltar as gotinhas','Estourar todas']]},
+militar:{n:'Deserto das Máquinas',fam:'robo',ch:'Tanque-Mãe Ômega',a:[
+ ['Areia e ferrugem','Rádio','Elas se enterram na areia e esperam o som de botas.','Então vou andar descalço.','Um robô antigo ainda entrega cartas de uma guerra que acabou.','Entregar a última carta','Desmontar por peças'],
+ ['Sinal falso','Rádio','Alguém está usando a minha voz para chamar você.','Diga a senha.','O pedido de socorro parece falso, mas pode ser real.','Ir conferir','Desligar o rádio'],
+ ['A linha de montagem','Rádio','Mil máquinas por dia. Vocês são só um.','Só preciso do botão de desligar.','A fábrica também produz as próteses do hospital.','Salvar a ala do hospital','Explodir tudo de uma vez'],
+ ['Tempestade de lata','Rádio','O vento aqui corta. Literalmente.','Guarde os elogios para depois.','Só cabe mais um no abrigo: um inimigo ferido bate à porta.','Abrir a porta','Trancar a porta'],
+ ['A fábrica que anda','Tanque-Mãe Ômega','Ordem recebida. Eliminar a origem do erro: vocês.','Negado. Encerrar programa.','O núcleo dela pode dar energia a uma cidade inteira.','Doar o núcleo','Vender o núcleo']]},
+lyberty:{n:'Cidade da Rede',fam:'virus',ch:'Vírus Primordial',a:[
+ ['Avenida sem sinal','Bia da Central','Os prédios estão conectados. As pessoas, não.','Vou fazer uma ligação à moda antiga.','Um menino pede que você ache o videogame dele no caos.','Procurar com ele','Mandar comprar outro'],
+ ['O túnel dos cabos','Bia da Central','Eles viajam pelos cabos. Você vai ter que ir a pé.','Aposto corrida.','Você encontra as senhas de todos os moradores.','Apagar o arquivo','Guardar uma cópia'],
+ ['A torre de vidro','Bia da Central','No último andar mora quem abriu a porta para o vírus.','Vou de elevador ou de surpresa?','O programador fez tudo para trazer o irmão de volta.','Ajudar e perdoar','Entregá-lo às câmeras'],
+ ['Apagão','Bia da Central','A cidade apagou. Eles enxergam no escuro.','Eu também, depois que me acostumo.','A energia só dá para o hospital ou para a sua armadura.','Ligar o hospital','Carregar a armadura'],
+ ['O primeiro vírus','Vírus Primordial','Eu nasci de um erro. Vocês são o resto dele.','Então aceite a correção.','Ele pede só um cantinho da rede para existir em paz.','Dar um lugar seguro','Apagar cada linha']]}};
+// O último mundo: a terra de cada herói, tomada pelo rei
+const PALACIO=[
+ ['O caminho de casa',0,'Você voltou, mas a sua terra está debaixo de uma bolha gigante.','Então eu estouro a bolha. De dentro.','Um vizinho antigo agora serve o rei para proteger os filhos.','Proteger a família dele','Chamá-lo de traidor na praça'],
+ ['A muralha que treme',0,'O muro do palácio é feito de tudo que ele engoliu.','Alguém aí dentro ainda bate. Eu ouço.','Dentro do muro há gente viva. Soltar todos leva tempo.','Soltar um por um','Passar pela brecha e seguir'],
+ ['Os oito generais',0,'Todos os chefes que você venceu mandaram alguém. Alguns, por vingança.','E os que eu poupei?','Um antigo inimigo aparece e oferece lutar ao seu lado.','Aceitar a ajuda','Atacar primeiro'],
+ ['A sala dos espelhos','Gotoh','Olhe bem. Cada escolha sua está pendurada nesta parede.','Eu me lembro de todas.','Um dos espelhos mostra a vida que você teria sem lutar.','Agradecer e seguir em frente','Quebrar o espelho com raiva'],
+ ['O rei das bolhas','Gotoh','Comecei como uma gota sozinha. Engoli o mundo só para não ficar só.','Então a gente termina isto olho no olho.','O rei encolhe até virar uma gotinha. A coroa rola até você.','Dar a mão à gotinha','Pegar a coroa']];
+const ORDR=['samurai','ninja','cavaleiro','arqueiro','mago','bruxo','pastor','militar','lyberty'];
+// reino visitado pela classe k no mundo w (0 a 9): 0 e 9 são a própria terra
+const reinoDe=(k,w)=>ORDR[(ORDR.indexOf(k)+w)%9],mundoN=(k,w)=>w==0?'Capítulo 1':w==9?'Palácio das Bolhas':REINOS[reinoDe(k,w)].n;
+const chefeN=(k,i)=>i==49?'Gotoh, o rei das bolhas':REINOS[reinoDe(k,Math.floor(i/5))].ch;
+for(const k of ORDR){const A=STORY[k].a,am=A[0][1];for(let w=1;w<9;w++)A.push(...REINOS[reinoDe(k,w)].a);A.push(...PALACIO.map(p=>[p[0],p[1]||am,...p.slice(2)]))}

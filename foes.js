@@ -29,7 +29,7 @@ const FOE={
   sh(c,'#fff',el(-5,y-1,8,8.5),2.4);c.fillStyle='#e0222e';c.beginPath();c.arc(-7,y-1,4.4,0,TAU);c.fill();c.fillStyle=O;c.fillRect(-9,y-3,4,4);sh(c,'#3a0a28',pl(-12,y+10,2,y+10,0,y+(o.open?17:13),-10,y+(o.open?17:13)),2)}}};
 function eyes(c,a,b,y,t,mad){for(const x of b==null?[a]:[a,b]){sh(c,'#fff',el(x,y,4.2,(t%3)<.12?1:4.8),2);c.fillStyle=O;c.beginPath();c.arc(x-1.2,y+.6,2.1,0,TAU);c.fill();if(mad)sh(c,null,c=>{c.moveTo(x-5,y-(x<-4?8:4));c.lineTo(x+5,y-(x<-4?4:8))},2.4)}}
 const FTEX={oni:'pele',boneco:'madeira',dragonete:'escama',fera:'pelo',golem:'cristal',osso:'osso',robo:'metal',virus:'rede',goto:'gel'};
-const foeCol=(k,fam)=>FOE[fam]&&ROLE.includes(k)?FOE[fam].p[ROLE.indexOf(k)][0]:GOTO[k].col;
+const foeCol=(k,fam)=>FOE[fam]&&ROLE.includes(k)?FOE[fam].p[ROLE.indexOf(k)][0]:(GOTO[k]||GOTO.gota).col;
 function drawFoe(c,fam,k,r,o={}){const F=FOE[fam],i=ROLE.indexOf(k);if(!F||i<0){TEX='gel';drawGoto(c,k,r,o);TEX='pano';return}const t=o.t||0,s=r/22,q=1+Math.sin(t*4.4)*.045-(o.sq||0)*.9;c.save();c.rotate(Math.sin(t*2.7)*.035-(o.open?.07:0));c.scale(s/Math.sqrt(q),s*q);const[C,D]=F.p[i];
  if(i==3)for(const[x,y,a]of[[14,-30,.7],[17,-20,1.2],[7,-37,.25]]){c.save();c.translate(x,y);c.rotate(a);sh(c,'#ff5a4e',pl(-4,3,0,-13,4,3),2.2);c.restore()}
  TEX=FTEX[fam]||'pano';F.d(c,r,C,D,i,t,o);TEX='pano';
