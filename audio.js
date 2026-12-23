@@ -29,6 +29,12 @@ const FXD={ // [intervalo mínimo entre dois iguais, som]
  thr:[.05,()=>{noi('bandpass',2400,4200,1.6,.1,.4,{a:.02,mid:6400});metal(3900,[1,1.6],.09,.016,{w:.01})}],
  bow:[.06,()=>{ton('triangle',235,120,.13,.3,{fm:[62,70]});noi('bandpass',900,500,2,.05,.3);noi('bandpass',1900,3300,1.3,.2,.27,{w:.02,a:.03,mid:4600})}],
  tiro:[.06,()=>{noi('highpass',1700,3200,.6,.028,.72);noi('lowpass',3800,260,.8,.16,.7,{rev:.3});ton('sine',210,44,.1,.62);ton('square',120,50,.03,.12);noi('bandpass',900,420,1.1,.24,.1,{w:.03,rev:.5})}],
+ tpist:[.07,()=>{noi('highpass',2300,4200,.7,.02,.6);noi('lowpass',5200,420,.9,.09,.6,{rev:.22});ton('sine',300,70,.06,.42);metal(3300,[1,1.6],.05,.014,{w:.05})}],
+ tdoze:[.12,()=>{noi('highpass',1200,2400,.6,.05,.8);noi('lowpass',2600,110,.8,.42,.95,{rev:.5});ton('sine',150,30,.3,.85);ton('square',78,34,.07,.16);const c=(w,f,v)=>{noi('bandpass',f,f*.65,2.6,.06,v,{w});metal(f*1.2,[1,1.7],.05,.02,{w})};c(.34,1300,.34);c(.47,2000,.38)}],
+ tfuz:[.045,()=>{noi('highpass',2800,5200,.6,.018,.7);noi('lowpass',4600,520,.9,.09,.6,{rev:.3});ton('sine',250,62,.06,.42);noi('bandpass',1500,700,1.2,.13,.09,{w:.02,rev:.5})}],
+ tak:[.06,()=>{noi('highpass',1300,2600,.6,.032,.78);noi('lowpass',3000,170,.8,.2,.85,{rev:.38});ton('sine',175,40,.13,.72);ton('square',96,42,.04,.15);metal(1500,[1,1.4],.05,.02,{w:.03})}],
+ tgira:[.05,()=>{noi('highpass',2100,3600,.6,.018,.5);noi('lowpass',3300,420,.8,.07,.58,{rev:.12});ton('sine',200,72,.05,.4);ton('sawtooth',138,132,.08,.035)}],
+ giro0:[.6,()=>{ton('sawtooth',58,190,.5,.05,{rev:.1});noi('bandpass',400,1500,2,.5,.12,{a:.2})}],
  fog:[.07,()=>{noi('bandpass',500,1500,1.2,.34,.5,{a:.05,mid:2600});noi('lowpass',700,240,.8,.2,.3)}],
  rec:[.5,()=>{const c=(w,f,v)=>{noi('bandpass',f,f*.7,3,.035,v,{w});metal(f*1.3,[1,1.7],.05,.025,{w})};c(.06,1500,.42);c(.1,900,.3);c(.62,1100,.4);c(.66,2100,.4);c(1,2600,.36);c(1.09,1700,.48)}],
  boom:[.09,()=>{ton('sine',118,27,.62,.85);noi('lowpass',2600,75,.7,.75,.85,{rev:.5});noi('highpass',2600,4200,.6,.05,.42);noi('bandpass',420,130,.9,.5,.4,{w:.02});for(let i=0;i<6;i++)noi('bandpass',vary(900,2600),500,3,.03,.13,{w:vary(.14,.6)})}],
@@ -61,7 +67,7 @@ const FXD={ // [intervalo mínimo entre dois iguais, som]
   else if(k=='coelho'){for(let i=0;i<4;i++)noi('bandpass',vary(500,850),380,2,.055,.44,{w:i*.075});ton('sine',900,1500,.07,.1,{w:.3})}
   else{noi('highpass',4600,6400,.8,.34,.25,{a:.05});noi('bandpass',6200,7400,2,.3,.16,{a:.04})}}]};
 // Volume de cada efeito, calibrado pela medição do pico
-const VOL=/*VOL*/{"fog": 1.4, "hit": 3.29, "crit": 3.08, "hurt": 3.23, "thr": 1.79, "bow": 2.59, "tiro": 1.69, "rec": 1.49, "boom": 2.09, "coin": 1.58, "die": 1.58, "dodge": 1.55, "block": 2.71, "gal": 1.09, "orb": 3.11, "alma": 2.91, "fib": 3.37, "zap": 1.65, "ice": 2.2, "luz": 0.94, "pw": 0.97, "lvl": 0.93, "win": 0.98, "lose": 0.75, "buy": 2.96, "forge": 1.57, "dark": 0.83, "slash_samurai": 1.36, "slash_ninja": 1.32, "slash_cavaleiro": 1.6, "pet_cachorro": 1.36, "pet_gato": 1.77, "pet_gaviao": 3.49, "pet_morcego": 1.27, "pet_tartaruga": 3.62, "pet_coelho": 2.08, "pet_cobra": 0.49}/*FIM*/;
+const VOL=/*VOL*/{"fog": 1.4, "hit": 3.29, "crit": 3.08, "hurt": 3.23, "thr": 1.79, "bow": 2.59, "tiro": 1.69, "tpist": 1.75, "tdoze": 1.5, "tfuz": 1.75, "tak": 1.6, "tgira": 1.6, "giro0": 1.6, "rec": 1.49, "boom": 2.09, "coin": 1.58, "die": 1.58, "dodge": 1.55, "block": 2.71, "gal": 1.09, "orb": 3.11, "alma": 2.91, "fib": 3.37, "zap": 1.65, "ice": 2.2, "luz": 0.94, "pw": 0.97, "lvl": 0.93, "win": 0.98, "lose": 0.75, "buy": 2.96, "forge": 1.57, "dark": 0.83, "slash_samurai": 1.36, "slash_ninja": 1.32, "slash_cavaleiro": 1.6, "pet_cachorro": 1.36, "pet_gato": 1.77, "pet_gaviao": 3.49, "pet_morcego": 1.27, "pet_tartaruga": 3.62, "pet_coelho": 2.08, "pet_cobra": 0.49}/*FIM*/;
 function fxPlay(k,x){const id=x&&VOL[k+'_'+x]?k+'_'+x:k;if(!CH[id]){const a=AC.createGain(),b=AC.createGain();a.gain.value=b.gain.value=VOL[id]||1;a.connect(BUS.sfx);b.connect(BUS.rev);CH[id]={sfx:a,rev:b}}CUR=CH[id];try{FXD[k][1](x)}finally{CUR={}}}
 const SFX={};for(const k in FXD)SFX[k]=x=>{if(!AC||!S_ON()||AC.state!='running'&&!AC.startRendering)return;const t=performance.now()/1000;if(!AC.startRendering&&t-(LAST[k]||-9)<FXD[k][0])return;LAST[k]=t;try{fxPlay(k,x)}catch(_){}};
 // ---------- Música: dança lenta em ré dórico, compasso 6/8 ----------
