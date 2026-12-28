@@ -940,7 +940,7 @@ function tile(w,h,q,f){const c=document.createElement('canvas');c.width=w*q;c.he
 let HERO='samurai';
 // ---------- Acampamento ----------
 function drawTent(c){sh(c,'#fff1dc',pl(-62,0,0,-92,62,0));sh(c,'#c9343c',pl(-62,0,0,-92,-26,0));sh(c,'#c9343c',pl(62,0,0,-92,26,0));sh(c,'#3a1a2c',pl(-17,0,0,-56,17,0));limb(c,'#8a5a2c',3,0,-90,0,-106);sh(c,'#ffc93c',pl(1,-108,24,-101,1,-94),2.2)}
-function drawFire(c,t){glowAt(c,0,-24,96+Math.sin(t*9)*5,'#ff9a3c',.75);for(let i=0;i<9;i++){const a=i*TAU/9;sh(c,i%2?'#8d8890':'#a8a0a4',el(Math.cos(a)*25,Math.sin(a)*8+1,6.4,4.6),2)}c.save();c.globalAlpha=.22+.05*Math.sin(t*9);c.fillStyle='#ffd86a';c.beginPath();c.ellipse(0,-8,74,34,0,0,TAU);c.fill();c.restore();limb(c,'#7a4a30',7,-19,0,17,-7);limb(c,'#7a4a30',7,19,0,-17,-7);
+function drawFire(c,t){glowAt(c,0,-24,96+Math.sin(t*9)*5,'#ff9a3c',.75);for(let i=0;i<9;i++){const a=i*TAU/9;sh(c,i%2?'#8d8890':'#a8a0a4',el(Math.cos(a)*25,Math.sin(a)*8+1,6.4,4.6),2)}c.save();c.scale(1,.42);glowAt(c,0,6,105,'#ffc05a',.5+.08*Math.sin(t*9));c.restore();limb(c,'#7a4a30',7,-19,0,17,-7);limb(c,'#7a4a30',7,19,0,-17,-7);
  const f=(w,h,col,p)=>{const q=Math.sin(t*10+p)*4,hh=h+Math.sin(t*13+p)*4;sh(c,col,c=>{c.moveTo(-w,-6);c.quadraticCurveTo(-w-2,-hh*.5,q,-hh-6);c.quadraticCurveTo(w+4,-hh*.45,w,-6);c.quadraticCurveTo(0,1,-w,-6)},col=='#ff7a3c'?3:0)};f(15,40,'#ff7a3c',0);f(9,24,'#ffc93c',1);f(4,12,'#fff6d0',2);
  c.fillStyle='#ffd86a';for(let i=0;i<5;i++){const a=(t*.7+i*.2)%1;c.globalAlpha=1-a;c.beginPath();c.arc(Math.sin(i*5+t*2)*13,-34-a*58,2,0,TAU);c.fill()}c.globalAlpha=1}
 // Dona Jura na bigorna, batendo a arma do herói escolhido
