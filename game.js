@@ -429,7 +429,7 @@ function ui(){if(mode!='fight')return;const h=B.h,q=H();$('gold').textContent=fm
 
 // ---------- Desenho ----------
 const cv=$('cv'),c=cv.getContext('2d');let W=1,Hh=1,Q=1;
-function size(){const r=$('stage').getBoundingClientRect(),d=Math.min(2.5,devicePixelRatio||1);W=Math.max(1,r.width);Hh=Math.max(1,r.height);cv.width=W*d;cv.height=Hh*d;Q=d}
+function size(){const r=$('stage').getBoundingClientRect(),dp=devicePixelRatio||1;W=Math.max(1,r.width);Hh=Math.max(1,r.height);const d=PX&&QL>1?Math.min(Math.max(2,Math.min(3,dp)),Math.max(1,Math.sqrt(9e6/(W*Hh)))):Math.min(2,dp);cv.width=W*d;cv.height=Hh*d;Q=d}
 new ResizeObserver(()=>size()).observe($('stage'));
 function hpbar(x,y,w,f,boss){const h=boss?9:6;c.fillStyle='#1a0a16';c.beginPath();c.roundRect(x-w/2-2.4,y-2.4,w+4.8,h+4.8,5);c.fill();c.strokeStyle=boss?'#ffc93c':'#6a4a5c';c.lineWidth=1.3;c.stroke();c.fillStyle='#4a2436';c.beginPath();c.roundRect(x-w/2,y,w,h,3);c.fill();if(f>0){const W=Math.max(3,w*f),g=c.createLinearGradient(0,y,0,y+h),C=boss?['#ff9a7a','#f0352e','#94101e']:f>.35?['#d0ff9a','#6fd84a','#2c8a2c']:['#ffd08a','#ff8a2c','#b0400e'];C.forEach((k,i)=>g.addColorStop(i/2,k));c.fillStyle=g;c.beginPath();c.roundRect(x-w/2,y,W,h,3);c.fill();c.fillStyle='rgba(255,255,255,.5)';c.fillRect(x-w/2+1.5,y+1,Math.max(0,W-3),1.4)}}
 let TZ=1,barW=246;
@@ -453,7 +453,7 @@ function draw(){const z=mode=='fight'?zcam():1,k=BAR?Hh/(236*z):W/(400*z),LH=Hh/
    if(!mv&&!cb)txt('Nv '+((S.h[K]||{}).lv||1),cs.x,y+22,15,'#ffc93c')}
   c.save();c.translate(240,G+48);c.scale(.8,.8);drawFire(c,T);c.restore()}c.restore();if(!vaz)drawAir(c,LH,0,T);if(BG.veil&&!vaz)c.drawImage(BG.veil,0,0,cb?VW:400,LH);return}
  if(shake)c.translate(rnd(-4,4)*shake*6,rnd(-3,3)*shake*6);
- const cen=!BAR||S.cen;if(!cen){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.restore();bake(B.i,LH,Q*k)}const G=(cen?drawBG(c,B.i,LH,cam,T,Q*k):BG.G)+(BAR?30:16);c.save();c.translate(OX,G);const h=B.h;
+ const cen=!BAR||S.cen;if(!cen){c.save();c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.restore();bake(B.i,LH,Q*k)}const G=(cen?drawBG(c,B.i,LH,cam,T,Q*k):BG.G)+(BAR?30:16);LX.y=G;if(cen)pocas(c,G);c.save();c.translate(OX,G);const h=B.h;
  const clones=(f,D)=>{if(!(f.cl>0))return;const u=Math.min(1,f.cl*3),at=(T%.55)/.55;
   if(f.cls=='arqueiro'){c.save();c.globalAlpha=u;c.translate(f.x+(46+Math.sin(at*Math.PI)*34)*D,14);c.scale(-D*1.15,1.15);FOE.fera.d(c,22,'#dfe4f0','#8a94b0',0,T,{open:at<.4});c.restore();return}
   if(f.cls=='militar'){
@@ -515,8 +515,9 @@ function draw(){const z=mode=='fight'?zcam():1,k=BAR?Hh/(236*z):W/(400*z),LH=Hh/
   if(f.k=='s')drawSlash(c,f,a,(ELC[(B.h||{g:{}}).g.el]||[])[1]||['#cfe6ff','#8fc8ff','#ff8a6a','#ffd86a','#b48aff'][(B.h.wt||1)-1]);
   if(f.k=='f'){const u=1-f.l/f.m;txt(f.tx,f.x,BAR?Math.max(f.y,-G+8+Math.min(30,f.sz)*TZ):f.y,f.sz*(u<.14?.5+ease(u/.14)*.8:u<.3?1.3-ease((u-.14)/.16)*.3:1),f.col)}}c.globalAlpha=1;c.restore();if(cen){drawAir(c,LH,cam,T);drawFront(c,LH,cam)}}
 let last=0,sv=0;
-let fq=0,fn=0,ft=0;const setQ=()=>{QL=S.gfx=='leve'?0:S.gfx=='media'?1:S.gfx=='extrema'?2:2-fq;BG.k=''};
-function gauge(dt){if(S.gfx!='auto'||document.hidden||paused())return;fn++;ft+=dt;if(ft>3){if(fn/ft<26&&fq<2){fq++;setQ()}fn=ft=0}}
+const LX={y:0};{const d0=draw;draw=function(){LX.y=0;d0();if(!BAR||S.cen){const z=mode=='fight'?zcam():1,k=BAR?Hh/(236*z):W/(400*z);lente(c,cv,k,Q,Hh/k,LX.y)}}}
+let fq=0,fn=0,ft=0;const setQ=()=>{QL=S.gfx=='leve'?0:S.gfx=='media'?1:S.gfx=='extrema'?2:2-Math.max(0,fq-1);PX=QL>1&&(S.gfx=='extrema'||!fq)?1:0;BG.k='';size()};
+function gauge(dt){if(S.gfx!='auto'||document.hidden||paused())return;fn++;ft+=dt;if(ft>3){if(fn/ft<(BAR?20:27)&&fq<3){fq++;setQ()}fn=ft=0}}
 function loop(t){if(BAR&&t-last<30){requestAnimationFrame(loop);return}gauge(Math.min(.3,(t-last)/1000||0));const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused())for(let i=0;i<(mode=='fight'?S.spd:1);i++){step(dt);if(paused())break}else{T+=dt;if(BAR&&mode=='fight'&&B&&!B.h.dead&&!B.mobs.some(m=>!m.dead)){B.st=1;cam+=dt*VEL(B.h)*(B.h.wv||0)}anda(dt);}if(B&&!paused())B.st=0;
  try{draw()}catch(err){console.error(err)}if((ut+=dt)>.1){ut=0;ui()}if((sv+=dt)>5){sv=0;save()}requestAnimationFrame(loop)}
 // Ganho com o jogo fechado: até 8 horas, conforme o melhor ato vencido

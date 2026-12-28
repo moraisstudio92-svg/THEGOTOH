@@ -30,14 +30,14 @@ const FOE={
 function eyes(c,a,b,y,t,mad){for(const x of b==null?[a]:[a,b]){sh(c,'#fff',el(x,y,4.2,(t%3)<.12?1:4.8),2);c.fillStyle=O;c.beginPath();c.arc(x-1.2,y+.6,2.1,0,TAU);c.fill();if(mad)sh(c,null,c=>{c.moveTo(x-5,y-(x<-4?8:4));c.lineTo(x+5,y-(x<-4?4:8))},2.4)}}
 const FTEX={oni:'pele',boneco:'madeira',dragonete:'escama',fera:'pelo',golem:'cristal',osso:'osso',robo:'metal',virus:'rede',goto:'gel'};
 const foeCol=(k,fam)=>FOE[fam]&&ROLE.includes(k)?FOE[fam].p[ROLE.indexOf(k)][0]:(GOTO[k]||GOTO.gota).col;
-function drawFoe(c,fam,k,r,o={}){const F=FOE[fam],i=ROLE.indexOf(k);if(!F||i<0){TEX='gel';drawGoto(c,k,r,o);TEX='pano';return}const t=o.t||0,s=r/22,q=1+Math.sin(t*4.4)*.045-(o.sq||0)*.9;c.save();c.rotate(Math.sin(t*2.7)*.035-(o.open?.07:0));c.scale(s/Math.sqrt(q),s*q);const[C,D]=F.p[i];
+function drawFoe(c,fam,k,r,o={}){const F=FOE[fam],i=ROLE.indexOf(k);if(!F||i<0){TEX='gel';drawGoto(c,k,r,o);TEX='pano';return}const t=o.t||0,s=r/22,q=1+Math.sin(t*4.4)*.045-(o.sq||0)*.9;c.save();c.rotate(Math.sin(t*2.7)*.035-(o.open?.07:0));c.scale(s/Math.sqrt(q),s*q);TRC=s>1.15?Math.pow(s/1.15,-.72):1;const[C,D]=F.p[i];
  if(i==3)for(const[x,y,a]of[[14,-30,.7],[17,-20,1.2],[7,-37,.25]]){c.save();c.translate(x,y);c.rotate(a);sh(c,'#ff5a4e',pl(-4,3,0,-13,4,3),2.2);c.restore()}
  TEX=FTEX[fam]||'pano';F.d(c,r,C,D,i,t,o);TEX='pano';
  if(i==2)sh(c,'#8d98a8',c=>{c.moveTo(-26,-27);c.quadraticCurveTo(-15,-31,-9,-25);c.lineTo(-10,-10);c.quadraticCurveTo(-14,-4,-19,-3);c.quadraticCurveTo(-28,-10,-26,-27);c.closePath()},2.6);
  if(i==4){const g=o.open?7:4.5+Math.sin(t*6);c.globalAlpha=.4;c.fillStyle='#c04ae0';c.beginPath();c.arc(-27,-34,g*1.9,0,TAU);c.fill();c.globalAlpha=1;sh(c,'#a033c4',el(-27,-34,g),2)}
  // a gota do Rei: a marca que controla todos eles
  const y=fam=='fera'?-50:fam=='virus'?-46:-60;sh(c,'#1a1218',c=>{c.moveTo(3,y-9);c.quadraticCurveTo(10,y+3,3,y+5);c.quadraticCurveTo(-4,y+3,3,y-9);c.closePath()},1.8);c.fillStyle='#ff3a3a';c.beginPath();c.arc(2.4,y+1,1.5,0,TAU);c.fill();
- if(i==5)sh(c,'#ffc93c',pl(-12,y+6,-15,y-9,-7,y-3,-1,y-14,6,y-3,14,y-9,11,y+6),2.4);c.restore()}
+ if(i==5)sh(c,'#ffc93c',pl(-12,y+6,-15,y-9,-7,y-3,-1,y-14,6,y-3,14,y-9,11,y+6),2.4);TRC=1;c.restore()}
 
 // ---------- Cenário de cada história ----------
 const THEME={samurai:{h:-6,tr:'sakura'},ninja:{h:14,tr:'bambu'},cavaleiro:{h:0,tr:'copa'},arqueiro:{h:16,s:1.08,tr:'pinho'},mago:{h:78,tr:'cristal'},bruxo:{h:140,s:.68,tr:'seca'},pastor:{h:4,tr:'copa'},militar:{h:-44,s:.92,tr:'cacto'},lyberty:{h:84,s:.8,tr:'predio'}};
