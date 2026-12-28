@@ -81,7 +81,7 @@ let KM=1;const KT=[
 {b:'#5fcfdc',g:'#effdff',s:'#0f6a86',w:'#8a1626',k:'#e8f8f8',c:'#c23a4a',t:'flor',o:'#ff4a5a',x:'sino',pt:'onda',j:'#5fe8ff',f:{h:1.3,w:1,p:'espiral',c:'#6ff0ff'}},
 {b:'#1e1e26',g:'#ffcf4a',s:'#ffe9a0',d:1,w:'#d8a82c',k:'#17171d',c:'#ffcf4a',t:'sol',o:'#ffd75a',x:'dupla',pt:'runa',j:'#ffcf4a',f:{h:1.5,w:1.1,p:'brasa',c:'#ffcf4a'}},
 {du:1,b:'#c21f3a',g:'#ffe67a',s:'#ffb02c',w:'#0f5a3c',k:'#ffd75a',c:'#ffb52c',t:'dragao',o:'#2fd66a',x:'magatama',pt:'esc',j:'#2fff7a',f:{h:1.75,w:1.15,p:'espiral',c:'#ffd24a',v:1.2}}];
-const ktOf=(wp,r)=>r?13+r:Math.min(13,1+Math.floor((wp-1)/2));
+const ktOf=(wp,r)=>r?13+r:Math.min(13,1+Math.floor((wp-1)/5));
 // cordinha presa no fim do cabo, que balança com o vento
 function cordinha(m,x,t,S,E,P){const sw=Math.sin(t*2.8)*4,s2=Math.sin(t*2.8-.9)*5.5,F=(q,f)=>{S(O,3.7,f);S(q,2,f);S('rgba(255,255,255,.4)',.6,f)},k=m.o,dk=mix(k,'#100820',.35);
  const borla=(X,Y,z=1)=>{P(dk,[X-2.2*z,Y,X+2.2*z,Y,X+3.4*z+sw*.2,Y+9*z,X-3.4*z+sw*.2,Y+9*z],1.1);for(let i=-1;i<2;i++)S(k,1,c=>{c.moveTo(X+i*1.3*z,Y+1);c.lineTo(X+i*2*z+sw*.2,Y+8.4*z)});E('#ffcf4a',X,Y,2.5*z,1.7*z,1)};
@@ -313,16 +313,16 @@ function grito(c,k,u,t,L){const X=k=='bruxo'?13:k=='lyberty'?16:k=='ninja'?15:15
 // tp: pano ou armadura. a cor principal, b cordões e fita, m metal, h calça, i forro. cb cabeça, cr crista, mk máscara, ca capa, ju juba
 const RP=[
 {n:'Camponês',lv:1,tp:'pano',a:'#a58a62',b:'#5a4632',m:'#8a7a5a',h:'#5f5a50',i:'#e9dfc8',cb:'faixa',fx:'#e9e2d2'},
-{n:'Ronin Andarilho',lv:2,tp:'pano',a:'#3f5474',b:'#20283a',m:'#9aa4b4',h:'#2a3246',i:'#dfe4ec',cb:'kasa',ca:'#7a2430',pt:1},
-{n:'Discípulo do Dojo',lv:3,tp:'pano',a:'#f1f0ea',b:'#b01e2c',m:'#d8b04a',h:'#1f2434',i:'#c9d2de',cb:'coque',fx:'#d8283a'},
-{n:'Ashigaru',lv:4,tp:'arm',a:'#6b4a34',b:'#e0a83c',m:'#7d8796',h:'#3d4a38',i:'#e9dfc8',cb:'jingasa',ln:3},
-{n:'Guarda do Clã',lv:5,tp:'arm',a:'#b3202f',b:'#ffd06a',m:'#d8a83a',h:'#3a2a4a',i:'#f2ead6',cb:'kabuto',cr:'chifre',sd:1},
-{n:'Lobo do Mar',lv:6,tp:'arm',a:'#1f3f82',b:'#7fc8ff',m:'#b9c4d4',h:'#182444',i:'#eef4ff',cb:'kabuto',cr:'lua',mk:'menpo',mc:'#2a3446',sd:1},
-{n:'General Branco',lv:8,tp:'arm',a:'#eef0f4',b:'#d8283a',m:'#e0b23c',h:'#a81c2c',i:'#ffffff',cb:'kabuto',cr:'galhada',mk:'menpo',mc:'#d9dde6',sd:1,ca:'#c21f30'},
-{n:'Shogun Negro',lv:10,tp:'arm',a:'#23232d',b:'#ffb82c',m:'#f0bd3c',h:'#15151d',i:'#e8c46a',cb:'kabuto',cr:'sol',mk:'menpo',mc:'#1b1b24',sd:1,ca:'#5a1a7a',lz:'#ffc24a'},
-{n:'Oni Rubro',lv:12,tp:'arm',a:'#7a0f1c',b:'#ff9a3c',m:'#2c2c36',h:'#1c0c12',i:'#ffb05a',cb:'kabuto',cr:'oni',mk:'oni',mc:'#d8202e',sd:1,ju:'#f4efe6',lz:'#ffd23a',sp:1},
-{n:'Oni da Tempestade',lv:14,tp:'arm',a:'#16305e',b:'#5fe8ff',m:'#aebccf',h:'#0c1a36',i:'#bff4ff',cb:'kabuto',cr:'oni',mk:'oni',mc:'#2f7ad8',sd:1,ju:'#dff4ff',lz:'#8ff6ff',sp:1,ca:'#123a7a'},
-{n:'Hannya do Luar',lv:17,tp:'arm',a:'#2b1a44',b:'#d9a8ff',m:'#e6e0f4',h:'#1a1030',i:'#f0e4ff',cb:'kabuto',cr:'hannya',mk:'hannya',mc:'#f3efe8',sd:1,ju:'#7a4ad8',lz:'#c97aff',sp:1,ca:'#4a1f8a'},
+{n:'Ronin Andarilho',lv:3,tp:'pano',a:'#3f5474',b:'#20283a',m:'#9aa4b4',h:'#2a3246',i:'#dfe4ec',cb:'kasa',ca:'#7a2430',pt:1},
+{n:'Discípulo do Dojo',lv:6,tp:'pano',a:'#f1f0ea',b:'#b01e2c',m:'#d8b04a',h:'#1f2434',i:'#c9d2de',cb:'coque',fx:'#d8283a'},
+{n:'Ashigaru',lv:10,tp:'arm',a:'#6b4a34',b:'#e0a83c',m:'#7d8796',h:'#3d4a38',i:'#e9dfc8',cb:'jingasa',ln:3},
+{n:'Guarda do Clã',lv:15,tp:'arm',a:'#b3202f',b:'#ffd06a',m:'#d8a83a',h:'#3a2a4a',i:'#f2ead6',cb:'kabuto',cr:'chifre',sd:1},
+{n:'Lobo do Mar',lv:21,tp:'arm',a:'#1f3f82',b:'#7fc8ff',m:'#b9c4d4',h:'#182444',i:'#eef4ff',cb:'kabuto',cr:'lua',mk:'menpo',mc:'#2a3446',sd:1},
+{n:'General Branco',lv:28,tp:'arm',a:'#eef0f4',b:'#d8283a',m:'#e0b23c',h:'#a81c2c',i:'#ffffff',cb:'kabuto',cr:'galhada',mk:'menpo',mc:'#d9dde6',sd:1,ca:'#c21f30'},
+{n:'Shogun Negro',lv:36,tp:'arm',a:'#23232d',b:'#ffb82c',m:'#f0bd3c',h:'#15151d',i:'#e8c46a',cb:'kabuto',cr:'sol',mk:'menpo',mc:'#1b1b24',sd:1,ca:'#5a1a7a',lz:'#ffc24a'},
+{n:'Oni Rubro',lv:43,tp:'arm',a:'#7a0f1c',b:'#ff9a3c',m:'#2c2c36',h:'#1c0c12',i:'#ffb05a',cb:'kabuto',cr:'oni',mk:'oni',mc:'#d8202e',sd:1,ju:'#f4efe6',lz:'#ffd23a',sp:1},
+{n:'Oni da Tempestade',lv:51,tp:'arm',a:'#16305e',b:'#5fe8ff',m:'#aebccf',h:'#0c1a36',i:'#bff4ff',cb:'kabuto',cr:'oni',mk:'oni',mc:'#2f7ad8',sd:1,ju:'#dff4ff',lz:'#8ff6ff',sp:1,ca:'#123a7a'},
+{n:'Hannya do Luar',lv:58,tp:'arm',a:'#2b1a44',b:'#d9a8ff',m:'#e6e0f4',h:'#1a1030',i:'#f0e4ff',cb:'kabuto',cr:'hannya',mk:'hannya',mc:'#f3efe8',sd:1,ju:'#7a4ad8',lz:'#c97aff',sp:1,ca:'#4a1f8a'},
 {n:'Ferro Forjado',r:1,tp:'arm',a:'#59626f',b:'#b8875a',m:'#a9b3c0',h:'#33383f',i:'#d8dde4',cb:'kabuto',cr:'chifre',mk:'menpo',mc:'#4a525e',sd:1},
 {n:'Do Clã',r:2,tp:'arm',a:'#0f6a72',b:'#ff6a7a',m:'#d6dfe8',h:'#0c3a44',i:'#e8fbff',cb:'kabuto',cr:'lua',mk:'menpo',mc:'#0c4a52',sd:1,ca:'#b8243a'},
 {n:'Do Shogun',r:3,tp:'arm',a:'#c8962a',b:'#8a1424',m:'#ffe08a',h:'#5a1020',i:'#fff1c4',cb:'kabuto',cr:'sol',mk:'menpo',mc:'#b07a1c',sd:1,ca:'#8a1424',lz:'#ffe27a',sp:1},
@@ -415,17 +415,17 @@ function samMascara(c,R,t,Y){const K=R.mc,o=1+Y*.9,dk=mix(K,'#0a0610',.45),lt=mi
 // a tecido, b faixa e detalhes, m metal, f cachecol, mk máscara, tk o que leva atrás, ol olhos que brilham
 const NR=[
 {n:'Aprendiz das Sombras',lv:1,a:'#4b5160',b:'#8a8f9c',m:'#7d8796',f:'#8a2430',mk:'pano'},
-{n:'Sombra Azul',lv:2,a:'#2f4a8c',b:'#e8343f',m:'#c3cedb',f:'#e8343f',mk:'pano',ts:1,tk:'espada'},
-{n:'Vento Rubro',lv:3,a:'#9a1a2a',b:'#1c1c24',m:'#d8dee8',f:'#1c1c24',mk:'pano',ts:1,tk:'espada',rd:1},
-{n:'Sombra da Mata',lv:4,a:'#3c6a34',b:'#c8a04a',m:'#b9a46a',f:'#d9862c',mk:'pano',ts:1,tk:'pergaminho',cm:1},
-{n:'Lobo da Neve',lv:5,a:'#e6ebf2',b:'#5a86c0',m:'#a9b8cc',f:'#5a86c0',mk:'pano',ts:1,tk:'espada',pl:'#ffffff'},
-{n:'Raposa de Fogo',lv:6,a:'#e0722a',b:'#fff1dc',m:'#d8a83a',f:'#fff1dc',mk:'raposa',mc:'#fbf4e8',m2:'#d8281e',tk:'cauda',cd:'#f08a3c'},
-{n:'Ninja de Aço',lv:8,a:'#39404c',b:'#aab6c6',m:'#c9d3e0',f:'#2f6ad0',mk:'metal',mc:'#aeb9c8',ts:1,ar:1,tk:'espadas'},
-{n:'Ferrão Esmeralda',lv:10,a:'#17231f',b:'#35d07a',m:'#b9c9c2',f:'#7a3fd0',mk:'metal',mc:'#2f8a5c',ar:1,tk:'ferrao',ol:'#7dffb0'},
-{n:'Corvo da Noite',lv:12,a:'#20222e',b:'#5a4a8a',m:'#8a90a8',f:'#3a2f6a',mk:'corvo',mc:'#2a2c3a',ar:1,tk:'penas',ol:'#ff4a4a'},
-{n:'Relâmpago',lv:14,a:'#122a6a',b:'#ffe03c',m:'#dfe9ff',f:'#ffe03c',mk:'pano',ts:1,ar:1,rd:1,tk:'espadas',ol:'#8ff6ff',gl:'#ffe03c'},
-{n:'Espectro',lv:16,a:'#3a1a5e',b:'#b45cff',m:'#9a8ac0',f:'#b45cff',mk:'vazio',ar:1,tk:'manto',ol:'#e58aff',gl:'#b45cff'},
-{n:'Ninja Neon',lv:18,a:'#14161e',b:'#1ff0d8',m:'#3a414e',f:'#ff3aa8',mk:'visor',mc:'#1ff0d8',ar:1,tk:'espadas',ol:'#1ff0d8',gl:'#1ff0d8'},
+{n:'Sombra Azul',lv:3,a:'#2f4a8c',b:'#e8343f',m:'#c3cedb',f:'#e8343f',mk:'pano',ts:1,tk:'espada'},
+{n:'Vento Rubro',lv:6,a:'#9a1a2a',b:'#1c1c24',m:'#d8dee8',f:'#1c1c24',mk:'pano',ts:1,tk:'espada',rd:1},
+{n:'Sombra da Mata',lv:10,a:'#3c6a34',b:'#c8a04a',m:'#b9a46a',f:'#d9862c',mk:'pano',ts:1,tk:'pergaminho',cm:1},
+{n:'Lobo da Neve',lv:14,a:'#e6ebf2',b:'#5a86c0',m:'#a9b8cc',f:'#5a86c0',mk:'pano',ts:1,tk:'espada',pl:'#ffffff'},
+{n:'Raposa de Fogo',lv:19,a:'#e0722a',b:'#fff1dc',m:'#d8a83a',f:'#fff1dc',mk:'raposa',mc:'#fbf4e8',m2:'#d8281e',tk:'cauda',cd:'#f08a3c'},
+{n:'Ninja de Aço',lv:25,a:'#39404c',b:'#aab6c6',m:'#c9d3e0',f:'#2f6ad0',mk:'metal',mc:'#aeb9c8',ts:1,ar:1,tk:'espadas'},
+{n:'Ferrão Esmeralda',lv:32,a:'#17231f',b:'#35d07a',m:'#b9c9c2',f:'#7a3fd0',mk:'metal',mc:'#2f8a5c',ar:1,tk:'ferrao',ol:'#7dffb0'},
+{n:'Corvo da Noite',lv:39,a:'#20222e',b:'#5a4a8a',m:'#8a90a8',f:'#3a2f6a',mk:'corvo',mc:'#2a2c3a',ar:1,tk:'penas',ol:'#ff4a4a'},
+{n:'Relâmpago',lv:46,a:'#122a6a',b:'#ffe03c',m:'#dfe9ff',f:'#ffe03c',mk:'pano',ts:1,ar:1,rd:1,tk:'espadas',ol:'#8ff6ff',gl:'#ffe03c'},
+{n:'Espectro',lv:52,a:'#3a1a5e',b:'#b45cff',m:'#9a8ac0',f:'#b45cff',mk:'vazio',ar:1,tk:'manto',ol:'#e58aff',gl:'#b45cff'},
+{n:'Ninja Neon',lv:58,a:'#14161e',b:'#1ff0d8',m:'#3a414e',f:'#ff3aa8',mk:'visor',mc:'#1ff0d8',ar:1,tk:'espadas',ol:'#1ff0d8',gl:'#1ff0d8'},
 {n:'Da Névoa',r:1,a:'#7f93a6',b:'#dfeaf4',m:'#c3d0dc',f:'#dfeaf4',mk:'pano',ts:1,ar:1,tk:'manto'},
 {n:'Da Lua',r:2,a:'#2a2c6a',b:'#c9ccff',m:'#e6e8ff',f:'#c9ccff',mk:'raposa',mc:'#eef0ff',m2:'#5a5ce0',ar:1,tk:'cauda',cd:'#dfe2ff',ol:'#a8b0ff',gl:'#a8b0ff'},
 {n:'Da Tempestade',r:3,a:'#1a3a4a',b:'#5fe8ff',m:'#ffcf4a',f:'#5fe8ff',mk:'metal',mc:'#ffcf4a',ts:1,ar:1,tk:'espadas',ol:'#5fe8ff',gl:'#5fe8ff'},
@@ -507,7 +507,7 @@ function arremesso(c,m,t,tm,S,E,P,R,L,F,gem){const grip=(x0=-9,x1=8)=>{R(m.c,x0,
  if(m.s=='rei'){fita();ring(-14);P(m.b,[7,-4,18,-13,25,-8,54,0,25,8,18,13,7,4],1.800);F(al(m.g,.5),10,-3,18,-11,25,-7,51,0,12,0);F('rgba(0,0,0,.4)',10,3,18,11,25,7,51,0,12,0);L('#fff',1,10,0,51,0);L(m.g,1.200,18,-12,25,-7.500,52,-.6);L(m.g,.9,18,12,25,7.500,52,.6);P(m.m,[3,-7,10,-5,10,5,3,7,5,0],1.400);gem(14,0,2.700,m.g);grip(-10,5)}}
 // ---------- Skins das outras sete classes: 8 por nível e 4 que caem dos Gotos sombrios ----------
 // a principal, b detalhe, m metal, h calça e botas, ca capa, hd cabeça, hc cor da cabeça, ex extra, ol brilho dos olhos, gl brilho
-const LV8=[1,3,5,7,9,12,15,18],mkS=(L,R)=>[...L.map((x,i)=>({lv:LV8[i],...x})),...R.map((x,i)=>({r:i+1,...x}))];
+const LV8=[1,4,10,18,27,36,46,57],mkS=(L,R)=>[...L.map((x,i)=>({lv:LV8[i],...x})),...R.map((x,i)=>({r:i+1,...x}))];
 const SKN={samurai:RP,ninja:NR,
 cavaleiro:mkS([
 {n:'Escudeiro',a:'#8a7a68',b:'#3f6a3a',m:'#9aa3b0',h:'#5a4a3c',hd:'coifa',hc:'#98a2b0',ca:'#4f6a40'},
